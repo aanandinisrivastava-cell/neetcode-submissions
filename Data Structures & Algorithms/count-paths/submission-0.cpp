@@ -1,0 +1,18 @@
+class Solution {
+public:
+    int f(int i,int j,vector<vector<int>>& dp){
+        if (dp[i][j]!=-1){return dp[i][j];}
+        if ((i>=1) and (j>=1)){return dp[i][j]=f(i-1,j,dp)+f(i,j-1,dp);}
+        else if(i>=1){return dp[i][j]=f(i-1,j,dp);}
+        else if(j>=1){return dp[i][j]=f(i,j-1,dp);}
+        else{
+            return dp[i][j]=0;
+        }
+    }
+    int uniquePaths(int m, int n) {
+        vector<vector<int>> dp(m,vector<int>(n,-1));
+        dp[0][0]=1;
+        return f(m-1,n-1,dp);
+        
+    }
+};
